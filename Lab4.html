@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 04 - JavaScript</title>
+</head>
+<body>
+
+    <h1>LAB 04 - LẬP TRÌNH JAVASCRIPT</h1>
+
+    <h2>Bài 1: Shopping List</h2>
+    <pre id="bai1"></pre>
+
+    <h2>Bài 2: Lọc số chẵn</h2>
+    <pre id="bai2"></pre>
+
+    <h2>Bài 3: Danh sách sinh viên</h2>
+    <pre id="bai3"></pre>
+
+    <h2>Bài 4: Sắp xếp sản phẩm</h2>
+    <pre id="bai4"></pre>
+
+    <h2>Bài 5: Quản lý sản phẩm trong kho</h2>
+    <pre id="bai5"></pre>
+
+    <h2>Bài 6: Tạo dữ liệu giả 100 sinh viên</h2>
+    <pre id="bai6"></pre>
+
+    <script>
+
+        // =========================
+        // BÀI 1: SHOPPING LIST
+        // =========================
+
+        let shoppingList = ["Trứng", "Thịt", "Rau"];
+
+        let ketQua1 = "";
+
+        // a) In số lượng mặt hàng ban đầu
+        ketQua1 += "Số lượng ban đầu: " + shoppingList.length + "\n";
+
+        // b) Thêm Sữa vào cuối danh sách
+        shoppingList.push("Sữa");
+
+        // c) Thêm Bánh mì vào đầu danh sách
+        shoppingList.unshift("Bánh mì");
+
+        // d) Xóa mặt hàng cuối cùng
+        let removedItem = shoppingList.pop();
+
+        ketQua1 += "Mặt hàng bị xóa: " + removedItem + "\n";
+
+        // e) In mặt hàng thứ 2
+        ketQua1 += "Mặt hàng thứ 2: " + shoppingList[1] + "\n";
+
+        ketQua1 += "Danh sách sau khi thay đổi: " + shoppingList;
+
+        document.getElementById("bai1").textContent = ketQua1;
+
+        // =========================
+        // BÀI 2: LỌC SỐ CHẴN
+        // =========================
+
+        let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+        // a) Tạo mảng chỉ chứa số chẵn
+        let evenNumbers = numbers.filter(function(number) {
+            return number % 2 === 0;
+        });
+
+        // b) Nhân đôi các số chẵn
+        let doubledEvenNumbers = evenNumbers.map(function(number) {
+            return number * 2;
+        });
+
+        let ketQua2 = "";
+
+        ketQua2 += "Mảng ban đầu: " + numbers + "\n";
+        ketQua2 += "Các số chẵn: " + evenNumbers + "\n";
+        ketQua2 += "Các số chẵn nhân đôi: " + doubledEvenNumbers;
+
+        document.getElementById("bai2").textContent = ketQua2;
+
+        // =========================
+        // BÀI 3: DANH SÁCH SINH VIÊN
+        // =========================
+
+        const students = [
+            { name: "An", score: 8.2 },
+            { name: "Bình", score: 7.5 },
+            { name: "Chi", score: 9.1 },
+            { name: "Duy", score: 6.8 },
+            { name: "Hà", score: 8.7 },
+            { name: "Khánh", score: 5.9 },
+            { name: "Lan", score: 7.8 },
+            { name: "Minh", score: 9.4 },
+            { name: "Ngọc", score: 6.5 },
+            { name: "Quân", score: 8.0 }
+        ];
+
+        let ketQua3 = "";
+
+        // a) Lọc học sinh có điểm > 8
+        let gioi = students.filter(function(student) {
+            return student.score > 8;
+        });
+
+        ketQua3 += "a) Sinh viên có điểm > 8:\n";
+        ketQua3 += JSON.stringify(gioi, null, 2) + "\n\n";
+
+        // b) Tìm học sinh có điểm cao nhất
+        let caoNhat = students.reduce(function(max, student) {
+            return student.score > max.score ? student : max;
+        });
+
+        ketQua3 += "b) Sinh viên điểm cao nhất:\n";
+        ketQua3 += JSON.stringify(caoNhat) + "\n\n";
+
+        // c) Tính điểm trung bình
+        let tongDiem = students.reduce(function(tong, student) {
+            return tong + student.score;
+        }, 0);
+
+        let diemTB = tongDiem / students.length;
+
+        ketQua3 += "c) Điểm trung bình: " + diemTB.toFixed(2) + "\n\n";
+
+        // d) Tạo mảng chỉ chứa tên sinh viên
+        let tenSinhVien = students.map(function(student) {
+            return student.name;
+        });
+
+        ketQua3 += "d) Danh sách tên sinh viên:\n";
+        ketQua3 += tenSinhVien.join(", ") + "\n\n";
+
+        // e) Sắp xếp điểm giảm dần
+        let sapXep = [...students].sort(function(a, b) {
+            return b.score - a.score;
+        });
+
+        ketQua3 += "e) Danh sách sinh viên theo điểm giảm dần:\n";
+        ketQua3 += JSON.stringify(sapXep, null, 2);
+
+        document.getElementById("bai3").textContent = ketQua3;
+
+        // =========================
+        // BÀI 4: SẮP XẾP SẢN PHẨM
+        // =========================
+
+        const products = [
+            { name: "Laptop", price: 1200 },
+            { name: "Mouse", price: 30 },
+            { name: "Keyboard", price: 75 },
+            { name: "Monitor", price: 300 }
+        ];
+
+        // a) Sắp xếp giá tăng dần
+        products.sort(function(a, b) {
+            return a.price - b.price;
+        });
+
+        // b) In danh sách đã sắp xếp
+        let ketQua4 = "Danh sách sản phẩm sau khi sắp xếp:\n";
+
+        products.forEach(function(product) {
+            ketQua4 += product.name + " - " + product.price + "\n";
+        });
+
+        document.getElementById("bai4").textContent = ketQua4;
+
+        // =========================
+        // BÀI 5: QUẢN LÝ SẢN PHẨM TRONG KHO
+        // =========================
+
+        // Vấn đề: Quản lý số lượng sản phẩm trong kho
+
+        let khoHang = [
+            { name: "Laptop", price: 15000000, quantity: 5 },
+            { name: "Chuột", price: 200000, quantity: 20 },
+            { name: "Bàn phím", price: 500000, quantity: 3 },
+            { name: "Màn hình", price: 3000000, quantity: 10 },
+            { name: "Tai nghe", price: 400000, quantity: 2 }
+        ];
+
+        let ketQua5 = "";
+
+        // a) Hiển thị danh sách sản phẩm
+        ketQua5 += "Danh sách sản phẩm trong kho:\n";
+
+        khoHang.forEach(function(product) {
+            ketQua5 += product.name + " - Số lượng: " + product.quantity + "\n";
+        });
+
+        // b) Tìm sản phẩm có số lượng dưới 5
+        let sapHetHang = khoHang.filter(function(product) {
+            return product.quantity < 5;
+        });
+
+        ketQua5 += "\nSản phẩm sắp hết hàng:\n";
+
+        sapHetHang.forEach(function(product) {
+            ketQua5 += product.name + " - Số lượng: " + product.quantity + "\n";
+        });
+
+        // c) Tính tổng giá trị hàng tồn kho
+        let tongGiaTri = khoHang.reduce(function(tong, product) {
+            return tong + product.price * product.quantity;
+        }, 0);
+
+        ketQua5 += "\nTổng giá trị hàng tồn kho: " + tongGiaTri.toLocaleString("vi-VN") + " VNĐ";
+
+        document.getElementById("bai5").textContent = ketQua5;
+
+        // =========================
+        // BÀI 6: TẠO 100 SINH VIÊN
+        // =========================
+
+        let danhSachTen = [
+            "An", "Bình", "Chi", "Duy", "Hà",
+            "Hùng", "Lan", "Minh", "Ngọc", "Phong",
+            "Quân", "Trang", "Tuấn", "Vy", "Nam"
+        ];
+
+        let danhSachSinhVien = [];
+
+        // Tạo 100 sinh viên bằng vòng lặp
+        for (let i = 0; i < 100; i++) {
+
+            let sinhVien = {
+                id: i + 1,
+                name: danhSachTen[i % danhSachTen.length] + " " + (i + 1),
+                age: 18 + (i % 5),
+                gender: i % 2 === 0 ? "Nam" : "Nữ",
+                major: i % 2 === 0 ? "Lập trình Web" : "Ứng dụng phần mềm",
+                score: Number((5 + Math.random() * 5).toFixed(1))
+            };
+
+            danhSachSinhVien.push(sinhVien);
+        }
+
+        let ketQua6 = "";
+
+        ketQua6 += "Tổng số sinh viên: " + danhSachSinhVien.length + "\n\n";
+
+        // Hiển thị danh sách 100 sinh viên
+        danhSachSinhVien.forEach(function(student) {
+            ketQua6 += "Mã SV: " + student.id
+                + " | Tên: " + student.name
+                + " | Tuổi: " + student.age
+                + " | Giới tính: " + student.gender
+                + " | Ngành: " + student.major
+                + " | Điểm: " + student.score + "\n";
+        });
+
+        document.getElementById("bai6").textContent = ketQua6;
+
+    </script>
+
+</body>
+</html>
