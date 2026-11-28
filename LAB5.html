@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 05 - JavaScript OOP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f2f2f2;
+        }
+
+        h1 {
+            text-align: center;
+            color: blue;
+        }
+
+        h2 {
+            color: #e65100;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 8px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        pre {
+            background: #222;
+            color: #00ff80;
+            padding: 15px;
+            white-space: pre-wrap;
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>LAB 05 - LẬP TRÌNH JAVASCRIPT</h1>
+
+    <div class="container">
+        <h2>Bài 1: Function Category</h2>
+        <pre id="bai1"></pre>
+    </div>
+
+    <div class="container">
+        <h2>Bài 2: Class Product</h2>
+        <pre id="bai2"></pre>
+    </div>
+
+    <div class="container">
+        <h2>Bài 3: Class Cart</h2>
+        <pre id="bai3"></pre>
+    </div>
+
+    <div class="container">
+        <h2>Bài 4: Bổ sung phương thức cho các Class</h2>
+        <pre id="bai4"></pre>
+    </div>
+
+    <div class="container">
+        <h2>Bài 5: Quản lý sinh viên</h2>
+        <pre id="bai5"></pre>
+    </div>
+
+
+    <script>
+
+        // =========================
+        // BÀI 1: CATEGORY
+        // =========================
+
+        function Category(id, name) {
+            this.id = id;
+            this.name = name;
+
+            this.info = function() {
+                return `Category [ID: ${this.id}, Name: ${this.name}]`;
+            };
+
+            // Bài 4: Bổ sung phương thức
+            this.updateName = function(newName) {
+                this.name = newName;
+            };
+        }
+
+        let category1 = new Category(1, "Electronics");
+
+        document.getElementById("bai1").innerHTML =
+            category1.info();
+
+
+        // =========================
+        // BÀI 2: PRODUCT
+        // =========================
+
+        class Product {
+            constructor(name, price, description, quantity) {
+                this.name = name;
+                this.price = price;
+                this.description = description;
+                this.quantity = quantity;
+            }
+
+            // Tính giá sau khi giảm
+            getDiscountedPrice(percent) {
+                return this.price - (this.price * percent / 100);
+            }
+
+            // Tăng hoặc giảm số lượng
+            updateQuantity(amount) {
+                if (this.quantity + amount >= 0) {
+                    this.quantity += amount;
+                } else {
+                    console.log("Số lượng không hợp lệ!");
+                }
+            }
+
+            // Kiểm tra hàng
+            isInStock() {
+                return this.quantity > 0;
+            }
+
+            // Hiển thị thông tin
+            getInfo() {
+                return `Tên: ${this.name}
+Giá: ${this.price}
+Mô tả: ${this.description}
+Số lượng: ${this.quantity}`;
+            }
+
+            // Tổng giá trị tồn kho
+            totalValue() {
+                return this.price * this.quantity;
+            }
+
+            // Bài 4: Cập nhật giá
+            updatePrice(newPrice) {
+                if (newPrice >= 0) {
+                    this.price = newPrice;
+                }
+            }
+
+            // Bài 4: Cập nhật mô tả
+            updateDescription(newDescription) {
+                this.description = newDescription;
+            }
+        }
+
+        let product1 = new Product(
+            "Laptop Dell",
+            15000000,
+            "Laptop Dell Core i5",
+            10
+        );
+
+        let output2 = "";
+
+        output2 += product1.getInfo();
+        output2 += "\n\nGiá sau giảm 10%: " +
+            product1.getDiscountedPrice(10) + " VNĐ";
+
+        output2 += "\nCòn hàng: " +
+            (product1.isInStock() ? "Có" : "Không");
+
+        output2 += "\nTổng giá trị tồn kho: " +
+            product1.totalValue() + " VNĐ";
+
+        product1.updateQuantity(5);
+
+        output2 += "\nSố lượng sau khi nhập thêm: " +
+            product1.quantity;
+
+        document.getElementById("bai2").innerHTML = output2;
+
+
+        // =========================
+        // BÀI 3: CART
+        // =========================
+
+        class Cart {
+            constructor() {
+                this.products = [];
+            }
+
+            // Thêm sản phẩm vào giỏ hàng
+            addProduct(product, qty) {
+                if (qty <= 0 || qty > product.quantity) {
+                    return "Số lượng không hợp lệ!";
+                }
+
+                let item = this.products.find(
+                    p => p.product.name === product.name
+                );
+
+                if (item) {
+                    if (item.qty + qty > product.quantity) {
+                        return "Không đủ hàng trong kho!";
+                    }
+
+                    item.qty += qty;
+                } else {
+                    this.products.push({
+                        product: product,
+                        qty: qty
+                    });
+                }
+
+                return "Thêm sản phẩm thành công!";
+            }
+
+            // Xóa sản phẩm theo tên
+            removeProduct(productName) {
+                this.products = this.products.filter(
+                    p => p.product.name !== productName
+                );
+            }
+
+            // Cập nhật số lượng mua
+            updateProductQuantity(productName, qty) {
+                let item = this.products.find(
+                    p => p.product.name === productName
+                );
+
+                if (!item) {
+                    return "Không tìm thấy sản phẩm!";
+                }
+
+                if (qty <= 0 || qty > item.product.quantity) {
+                    return "Số lượng không hợp lệ!";
+                }
+
+                item.qty = qty;
+
+                return "Cập nhật thành công!";
+            }
+
+            // Tính tổng tiền
+            getTotal() {
+                let total = 0;
+
+                this.products.forEach(item => {
+                    total += item.product.price * item.qty;
+                });
+
+                return total;
+            }
+
+            // Hiển thị giỏ hàng
+            getCartInfo() {
+                if (this.products.length === 0) {
+                    return "Giỏ hàng trống!";
+                }
+
+                let result = "";
+
+                this.products.forEach(item => {
+                    result +=
+                        "Tên: " + item.product.name +
+                        " | Giá: " + item.product.price +
+                        " | Số lượng: " + item.qty +
+                        " | Thành tiền: " +
+                        (item.product.price * item.qty) +
+                        " VNĐ\n";
+                });
+
+                return result;
+            }
+
+            // Bài 4: Xóa toàn bộ giỏ hàng
+            clearCart() {
+                this.products = [];
+            }
+
+            // Bài 4: Đếm số sản phẩm trong giỏ
+            getItemCount() {
+                let count = 0;
+
+                this.products.forEach(item => {
+                    count += item.qty;
+                });
+
+                return count;
+            }
+        }
+
+        let cart1 = new Cart();
+
+        cart1.addProduct(product1, 2);
+
+        let output3 = "";
+
+        output3 += "Danh sách giỏ hàng:\n";
+        output3 += cart1.getCartInfo();
+
+        output3 += "\nTổng tiền: " +
+            cart1.getTotal() + " VNĐ";
+
+        output3 += "\nTổng số sản phẩm: " +
+            cart1.getItemCount();
+
+        cart1.updateProductQuantity("Laptop Dell", 3);
+
+        output3 += "\n\nSau khi cập nhật số lượng:\n";
+        output3 += cart1.getCartInfo();
+
+        document.getElementById("bai3").innerHTML = output3;
+
+
+        // =========================
+        // BÀI 4: BỔ SUNG PHƯƠNG THỨC
+        // =========================
+
+        let output4 = "";
+
+        // Category
+        category1.updateName("Computer");
+
+        output4 += "CATEGORY:\n";
+        output4 += category1.info();
+
+        // Product
+        product1.updatePrice(16000000);
+        product1.updateDescription("Laptop Dell Core i7");
+
+        output4 += "\n\nPRODUCT:\n";
+        output4 += product1.getInfo();
+
+        // Cart
+        output4 += "\n\nCART:\n";
+        output4 += "Số lượng sản phẩm: " +
+            cart1.getItemCount();
+
+        output4 += "\nTổng tiền: " +
+            cart1.getTotal() + " VNĐ";
+
+        document.getElementById("bai4").innerHTML = output4;
+
+
+        // =========================
+        // BÀI 5: QUẢN LÝ SINH VIÊN
+        // =========================
+
+        class Student {
+            constructor(id, name, age, score) {
+                this.id = id;
+                this.name = name;
+                this.age = age;
+                this.score = score;
+            }
+
+            // Hiển thị thông tin sinh viên
+            getInfo() {
+                return `Mã SV: ${this.id}
+Họ tên: ${this.name}
+Tuổi: ${this.age}
+Điểm: ${this.score}`;
+            }
+
+            // Xếp loại học lực
+            getRank() {
+                if (this.score >= 9) {
+                    return "Xuất sắc";
+                } else if (this.score >= 8) {
+                    return "Giỏi";
+                } else if (this.score >= 6.5) {
+                    return "Khá";
+                } else if (this.score >= 5) {
+                    return "Trung bình";
+                } else {
+                    return "Yếu";
+                }
+            }
+
+            // Cập nhật điểm
+            updateScore(newScore) {
+                if (newScore >= 0 && newScore <= 10) {
+                    this.score = newScore;
+                }
+            }
+        }
+
+        class StudentManager {
+            constructor() {
+                this.students = [];
+            }
+
+            // Thêm sinh viên
+            addStudent(student) {
+                this.students.push(student);
+            }
+
+            // Xóa sinh viên
+            removeStudent(id) {
+                this.students = this.students.filter(
+                    s => s.id !== id
+                );
+            }
+
+            // Tìm sinh viên
+            findStudent(id) {
+                return this.students.find(
+                    s => s.id === id
+                );
+            }
+
+            // Hiển thị danh sách
+            getAllStudents() {
+                let result = "";
+
+                this.students.forEach(student => {
+                    result += student.getInfo();
+                    result += "\nXếp loại: " +
+                        student.getRank();
+                    result += "\n--------------------\n";
+                });
+
+                return result;
+            }
+        }
+
+        // Tạo sinh viên
+        let student1 = new Student(
+            "SV01", "Nguyen Van A", 20, 9
+        );
+
+        let student2 = new Student(
+            "SV02", "Tran Van B", 19, 8
+        );
+
+        let student3 = new Student(
+            "SV03", "Le Van C", 20, 6.5
+        );
+
+        // Tạo quản lý sinh viên
+        let manager = new StudentManager();
+
+        manager.addStudent(student1);
+        manager.addStudent(student2);
+        manager.addStudent(student3);
+
+        let output5 = "";
+
+        output5 += "DANH SÁCH SINH VIÊN:\n\n";
+        output5 += manager.getAllStudents();
+
+        // Tìm sinh viên
+        let found = manager.findStudent("SV01");
+
+        output5 += "\nTÌM KIẾM SINH VIÊN:\n";
+
+        if (found) {
+            output5 += found.getInfo();
+        } else {
+            output5 += "Không tìm thấy sinh viên!";
+        }
+
+        document.getElementById("bai5").innerHTML = output5;
+
+    </script>
+
+</body>
+</html>
